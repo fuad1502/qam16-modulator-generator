@@ -1,0 +1,9 @@
+[project]
+name = "qam16_modulator_gen"
+version = "0.1.0"
+description = "Generate QAM16 modulator"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "scipy>=1.16.1",
+]
