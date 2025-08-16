@@ -6,11 +6,10 @@ def float_to_fixed_point(value, B, P):
 
 def rrc_impulse_response(tau, alpha, t):
     h0 = (1 / sqrt(tau)) * (1 + alpha * (4 / pi - 1))
-    scale = 0.05
     if t == 0:
-        return scale * h0
+        return 1
     else:
-        term1 = scale * 1
+        term1 = 1 / h0
         term2 = (4 * alpha / (pi * sqrt(tau)))
         term3 = (cos(pi * (1 + alpha) * t / tau)) 
         term4 = tau / (4 * alpha * t) * sin(pi * (1 - alpha) * t / tau)
