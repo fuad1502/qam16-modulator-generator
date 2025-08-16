@@ -96,7 +96,7 @@ def generate_clk_gates(M):
     f = open("clk_gates.sv", "w")
     print(f"""module clk_gates #(
     int M = {M},
-    int C = $clog2(M)
+    int C = $clog2(2 * M)
 ) (
     input  logic clk,
     input  logic rst_n,
@@ -106,7 +106,7 @@ def generate_clk_gates(M):
   logic [C-1:0] counter;
 
   always_ff @(posedge clk) begin
-    if (!rst_n || (int'(counter) == M * 2)) begin
+    if (!rst_n || (int'(counter) == (M * 2 - 1))) begin
       counter <= 0;
     end else begin
       counter <= counter + 1;
